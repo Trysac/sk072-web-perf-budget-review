@@ -1,42 +1,50 @@
-# web-perf-budget-review
+# trysac-web-perf-budget-review
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk072-web-perf-budget-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk072-web-perf-budget-review/actions/workflows/ci.yml)
+Review web performance from an exported Lighthouse JSON and page HTML: page weight, images, fonts, render-blocking resources, LCP candidates, and propose a performance budget.
 
-Review web performance from an exported Lighthouse JSON and page HTML: page weight, images, fonts, render-blocking resources, LCP candidates, and propose a performance budget
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+The problem: a Lighthouse report is long and does not say what to cut first. The `perf-budget` CLI reads a local Lighthouse JSON export and optionally a local HTML page, reports the violated rules `SK072-R01` to `SK072-R07` against a budget, and proposes a `budget.json` from the measured values. It is deterministic, offline, uses only the Rust standard library and never runs the analysed code. INP is not measured in the lab, so Total Blocking Time (TBT) is used as the indicator and the output says so.
 
 ## Install
 
 ```sh
-cargo add trysac-web-perf-budget-review --git https://github.com/Trysac/sk072-web-perf-budget-review
+cargo install --path .
 ```
 
-Requires Rust 1.88 or newer. No dependencies outside the standard library.
+This builds the `perf-budget` binary. Without installing, use `cargo run -- <args>`. The Lite skill in `skill/web-perf-budget-review/` needs only `awk` and does not require the CLI.
 
 ## Usage
 
-```rust
-use web_perf_budget_review::{Error, normalize};
-
-// normalize trims surrounding whitespace and lower-cases the text.
-assert_eq!(normalize("  Hello World ").as_deref(), Ok("hello world"));
-
-// Blank input is rejected explicitly instead of returning an empty string.
-assert_eq!(web_perf_budget_review::normalize("   "), Err(Error::Blank));
+```sh
+perf-budget check <report.json> [--html page.html] [--budget budget.json] [--format json|md]
+perf-budget propose <report.json> [--headroom 10]
 ```
 
-## Documentation
+One run on a fixture (a 4 MB page against the default 2 MB budget):
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```sh
+perf-budget check tests/fixtures/heavy.json --format md
+```
 
-## License
+```text
+# Web performance budget review
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+Found 1 finding(s).
+
+| Rule | Subject | Message |
+|---|---|---|
+| SK072-R01 | page | page weight is 4194304 bytes, above the budget of 2000000 bytes |
+
+INP is not measured in the lab; TBT is used as the indicator.
+```
+
+`propose` prints a `budget.json` built from the measured values plus the headroom percent. Keys the report cannot measure keep their defaults. Rules are described in `docs/rules.md`; flags in `docs/usage.md`.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | No findings (`propose` also exits 0 on success) |
+| 1 | At least one finding |
+| 2 | Usage error, unreadable file, invalid JSON or invalid budget |
+
+Security notes and the threat model are in [docs/SECURITY.md](docs/SECURITY.md).

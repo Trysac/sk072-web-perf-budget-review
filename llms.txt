@@ -1,16 +1,15 @@
 # web-perf-budget-review
 
-> Review web performance from an exported Lighthouse JSON and page HTML: page weight, images, fonts, render-blocking resources, LCP candidates, and propose a performance budget Rust crate `trysac-web-perf-budget-review`, library `web_perf_budget_review`, MIT licensed,
-> Rust >= 1.88 (edition 2024), standard library only.
+> Review web performance from an exported Lighthouse JSON and page HTML: page weight, images, fonts, render-blocking resources, LCP candidates, and propose a performance budget. Rust crate `trysac-web-perf-budget-review`, library `web_perf_budget_review`, MIT licensed, Rust >= 1.88 (edition 2024), standard library only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [README](README.md): problem, install, usage example, exit codes
 - [Architecture](docs/ARCHITECTURE.md): shape of the crate and its public API
+- [Security](docs/SECURITY.md): threat model and limits
 - [Testing](docs/TESTING.md): how to run and extend the tests
 
 ## Optional
 
+- [Project](docs/PROJECT.md): objective and scope
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history

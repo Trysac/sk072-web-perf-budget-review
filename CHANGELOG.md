@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `perf-budget` CLI (`check` and `propose`) with rules SK072-R01 to SK072-R07, json and md output, exit codes 0/1/2, a Lite skill and the Pro pack.
 - Initial project structure from the factory utility template.
