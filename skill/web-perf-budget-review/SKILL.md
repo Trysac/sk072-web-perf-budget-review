@@ -1,6 +1,8 @@
 ---
 name: web-perf-budget-review
 description: "Review web performance from an exported Lighthouse JSON and page HTML: page weight, images, fonts, render-blocking resources, LCP candidates, and propose a performance budget. Use when a page loads slowly or a performance budget is needed from a Lighthouse report."
+metadata:
+  version: "1.0.0"
 ---
 
 # Web performance budget review (Lite)
@@ -12,6 +14,14 @@ description: "Review web performance from an exported Lighthouse JSON and page H
 - The user asks for a performance budget.
 
 Use it on the user's own pages only. Nothing here runs a browser or touches the network.
+
+## When NOT to use
+
+- Running Lighthouse: the skill reads an exported Lighthouse JSON; generate it first.
+- Field data from real users: the review uses lab data; check CrUX or RUM for field metrics.
+- Backend latency or slow database queries: use postgres-explain-review or resilience-review.
+- Accessibility findings in the same report: use eaa-wcag-conformance-report.
+- Native mobile app performance: use the platform review skill and profilers.
 
 ## Agent flow
 
